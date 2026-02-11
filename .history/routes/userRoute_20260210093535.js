@@ -1,0 +1,16 @@
+const express=require("express")
+const router=express.Router()
+
+const Student=require("../models/Student.js")
+
+//get request 
+    router.get("/get-student", async(req,res)=>{
+    try{
+    //will fetch users from database
+    const students=await Student.find() 
+    console.log(students)
+    return res.status(200).json(students)
+    }
+})
+
+module.exports=router

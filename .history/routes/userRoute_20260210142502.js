@@ -1,0 +1,48 @@
+const express=require("express")
+const router=express.Router()
+
+const Student=require("../models/Student.js")
+
+//get request 
+    router.get("/get-students", async(req,res)=>{
+    try{
+    //will fetch students from database
+    const students=await Student.find()
+    //In JavaScript, an empty array [] is still "truthy." therefore if(!students) is still true
+    if (students.length===0){
+        console.log("No students found")
+        return res.json({message:"No students found"})
+
+    } 
+    console.log("students",students)
+    return res.status(200).json(students)
+    }
+    catch(error)  {
+        return res.json({message:error.message})
+    }
+})
+
+//post 
+    router.post("/create-student", async(req,res)=>{
+        try{
+            /* const {name,email,password,mobile,address,gradeLevel,fatherName,fatherMobile,totalMarks}=req.body
+                newStudent= new Student(
+                {name,email,password,mobile,address,gradeLevel,fatherName,fatherMobile,totalMarks}
+            ) */
+            
+            // Use 'Student.create' to save req.body properties in one line instead of destrucing 
+            const student= await Student.create(req.body)
+            console.log("student created sucessfully")
+            return res.status(201).json({message:"student created successfully",
+                                         data:student
+            })
+        }
+        catch(error){
+            return res.status(400).json({message:error.message})
+        }
+    })
+
+//Delete
+
+
+module.exports=router

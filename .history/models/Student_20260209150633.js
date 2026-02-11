@@ -1,0 +1,10 @@
+const { default: mongoose } = require("mongoose")
+const mongoos=require("mongoose")
+const { stringify } = require("node:querystring")
+
+const Student=mongoose.Schema({
+    name:{
+        type:String,
+        
+    }
+})
